@@ -11,7 +11,7 @@ export default function ContactUs() {
       {/* Hero */}
       <section className="relative overflow-hidden min-h-[360px] flex items-center">
         <img
-          src="/images/contact_us/1.png"
+          src="/images/contact_us/1.webp"
           alt="Isometric render of a city block at dusk"
           className="absolute inset-0 w-full h-full object-cover"
         />
@@ -62,7 +62,7 @@ export default function ContactUs() {
 
           <div className="relative rounded-2xl overflow-hidden h-48">
             <img
-              src="/images/contact_us/2.png"
+              src="/images/contact_us/2.webp"
               alt="Customer support representative smiling at desk"
               className="w-full h-full object-cover"
             />
@@ -110,7 +110,7 @@ export default function ContactUs() {
       {/* Map */}
       <section className="max-w-6xl mx-auto px-6 pb-20 text-left">
         <div className="relative rounded-2xl overflow-hidden h-[420px]">
-          <img src="/images/contact_us/3.png" alt="Map showing Dubai DIFC area" className="w-full h-full object-cover" />
+          <img src="/images/contact_us/3.webp" alt="Map showing Dubai DIFC area" className="w-full h-full object-cover" />
           <div className="absolute top-6 left-6 bg-white rounded-xl shadow-lg p-5 max-w-xs z-10">
             <p className="text-sm font-bold mb-2" style={{ color: INK }}>Digital Twin Technologies</p>
             <p className="text-sm leading-relaxed mb-3" style={{ color: MUTED }}>
@@ -135,7 +135,7 @@ export default function ContactUs() {
             </button>
           </div>
           <img
-            src="/images/contact_us/4.png"
+            src="/images/contact_us/4.webp"
             alt="3D render of a commercial building complex"
             className="w-full h-[280px] md:h-full object-cover"
           />

@@ -12,7 +12,7 @@ export const SECTORS = [
     category: 'infrastructure',
     shortDesc: 'Visualize spatial data, terrain, and assets with geographic intelligence.',
     longDesc: 'Our GIS digital twins aggregate topographical maps, satellite imagery, and municipal zoning data into an immersive 3D canvas. Urban developers and spatial planners use this geographic coordinate synchronization to map district pipelines, verify property layouts, and run elevation stress simulations in real time.',
-    image: '/images/home/GIS_home.png',
+    image: '/images/home/GIS_home.webp',
     iconName: 'Globe',
     metrics: [
       { label: 'Spatial Latency', value: '<50ms' },
@@ -26,7 +26,7 @@ export const SECTORS = [
     category: 'infrastructure',
     shortDesc: 'Track structural health, detect anomalies, and extend asset life.',
     longDesc: 'By reading IoT strain gauges, vibration sensors, and load cells distributed across bridges, overpasses, and high-rise foundations, this twin warns operators of structural degradation and sub-millimeter shift anomalies, allowing teams to coordinate off-peak maintenance beforehand.',
-    image: '/images/home/Bridge&Structure_home.png',
+    image: '/images/home/Bridge&Structure_home.webp',
     iconName: 'Bridge',
     metrics: [
       { label: 'Structural Safety Log', value: '100%' },
@@ -40,7 +40,7 @@ export const SECTORS = [
     category: 'infrastructure',
     shortDesc: 'Optimize operations, manage assets, and enhance passenger...',
     longDesc: 'Create a live 3D dashboard of passenger queues, baggage conveyors, and terminal jetway telemetry. Control rooms use the model to predict corridor congestion half an hour in advance, optimizing staff positioning and gate operations.',
-    image: '/images/home/Airpots_home.png',
+    image: '/images/home/Airpots_home.webp',
     iconName: 'Plane',
     metrics: [
       { label: 'Queue Bottle-necks', value: '-22%' },
@@ -54,7 +54,7 @@ export const SECTORS = [
     category: 'infrastructure',
     shortDesc: 'Improve cargo flow, asset utilization, and port operations.',
     longDesc: 'Optimize crane scheduling, vessel docking timelines, and cargo yard container placement. By running predictive docking models, the twin helps port authorities speed up vessel loading and unloading sequences.',
-    image: '/images/home/Ports&Maritime_home.png',
+    image: '/images/home/Ports&Maritime_home.webp',
     iconName: 'Anchor',
     metrics: [
       { label: 'Crane Cycle Count', value: '+14%' },
@@ -68,7 +68,7 @@ export const SECTORS = [
     category: 'smart-facilities',
     shortDesc: 'Manage multi-tenant operations with data-driven insights.',
     longDesc: 'Map shopper flows, checkout queue times, and promotional area density. Let layout planners simulate different display placements, increasing retail sales yields while avoiding aisle bottlenecks.',
-    image: '/images/home/RetailsCenters_home.png',
+    image: '/images/home/RetailsCenters_home.webp',
     iconName: 'ShoppingBag',
     metrics: [
       { label: 'Shopper Conversions', value: '+18%' },
@@ -82,7 +82,7 @@ export const SECTORS = [
     category: 'smart-facilities',
     shortDesc: 'Optimize patient flow, resource management, and facility operations.',
     longDesc: 'Track live ventilator usage, bed capacity status, and medical machinery coordinates. Real-time patient flow maps help emergency triage staff optimize wait times and isolate airborne rooms quickly.',
-    image: '/images/home/Hospitals_home.png',
+    image: '/images/home/Hospitals_home.webp',
     iconName: 'Heart',
     metrics: [
       { label: 'Triage Waiting time', value: '-25%' },
@@ -96,7 +96,7 @@ export const SECTORS = [
     category: 'smart-facilities',
     shortDesc: 'Optimize logistics flow, inventory management, and automated...',
     longDesc: 'Manage robotic paths, warehouse slot sequencing, and automated guided vehicles (AGVs) in real time. Predict and resolve AGV path conflicts to keep fulfillment lines running at peak speed.',
-    image: '/images/home/Warehouse_home.png',
+    image: '/images/home/Warehouse_home.webp',
     iconName: 'Cpu',
     metrics: [
       { label: 'Picking Performance', value: '+22%' },
@@ -110,7 +110,7 @@ export const SECTORS = [
     category: 'smart-facilities',
     shortDesc: 'Gain complete visibility and control over complex retail destinations.',
     longDesc: 'Co-ordinate HVAC draw, safety sensors, multi-level foot traffic, and parking structures under one screen. Simulate extreme weather thermal drafts to manage peak electrical load parameters.',
-    image: '/images/home/MegaMalls_home.png',
+    image: '/images/home/MegaMalls_home.webp',
     iconName: 'Layers',
     metrics: [
       { label: 'Power Consumption', value: '-18%' },
@@ -124,7 +124,7 @@ export const SECTORS = [
     category: 'utilities',
     shortDesc: 'Monitor pipelines, refineries, and process facilities.',
     longDesc: 'Overlay pressure points, flow latency, and chemical compositions on structural pipe meshes. Operators simulate shutoff valves and emergency leaks safely within a digital model sandbox.',
-    image: '/images/home/Oil&Gas_home.png',
+    image: '/images/home/Oil&Gas_home.webp',
     iconName: 'Flame',
     metrics: [
       { label: 'Safety Log Scans', value: 'Instant' },
@@ -138,7 +138,7 @@ export const SECTORS = [
     category: 'utilities',
     shortDesc: 'Optimize water treatment and distribution with real-time insights.',
     longDesc: 'Track district flow valves, filtration pumps, and reservoir volumes. Sensor patterns pinpoint pipeline leakage before water losses break limits or impact regional pressure grids.',
-    image: '/images/home/Waterutilities_home.png',
+    image: '/images/home/Waterutilities_home.webp',
     iconName: 'Droplet',
     metrics: [
       { label: 'Leak Pinpoint Accuracy', value: '5 Meters' },
@@ -152,7 +152,7 @@ export const SECTORS = [
     category: 'utilities',
     shortDesc: 'Detect leaks, balance supply, and ensure network safety.',
     longDesc: 'Run real-time pressure flows and gas compression models across city lines. Sensor algorithms spot small leaks and coordinate valve shutoffs to keep local neighborhoods safe.',
-    image: '/images/home/GasDistribution_home.png',
+    image: '/images/home/GasDistribution_home.webp',
     iconName: 'Wind',
     metrics: [
       { label: 'Pressure Balance Rate', value: '99.9%' },
@@ -166,7 +166,7 @@ export const SECTORS = [
     category: 'utilities',
     shortDesc: 'Optimize power distribution and improve grid reliability.',
     longDesc: 'Track wind-farm load, substation heat indexes, and grid battery levels. Balance fluctuating green power inputs automatically, averting grid blackouts and brownouts.',
-    image: '/images/home/ElectricGrid_home.png',
+    image: '/images/home/ElectricGrid_home.webp',
     iconName: 'Zap',
     metrics: [
       { label: 'Grid Restoral Speed', value: '3x Faster' },
@@ -181,7 +181,7 @@ export const CASE_STUDIES = [
     id: 'smart-retail-mall',
     title: 'Smart Retail Mall',
     shortDesc: 'Optimized operations and enhanced visitor experience with a real-time digital twin.',
-    image: '/Images/home/Mall_casestudy.png',
+    image: '/Images/home/Mall_casestudy.webp',
     stats: [
       { label: 'Visitor Engagement', value: '+18%' },
       { label: 'Occupancy Accuracy', value: '99.8%' },
@@ -199,7 +199,7 @@ export const CASE_STUDIES = [
     id: 'airport-digital-twin',
     title: 'Airport Digital Twin',
     shortDesc: 'Improved operational efficiency and passenger flow across the entire airport ecosystem.',
-    image: '/Images/home/Airport_casestudy.png',
+    image: '/Images/home/Airport_casestudy.webp',
     stats: [
       { label: 'Passenger Flow Rate', value: '+24%' },
       { label: 'Turnaround Latency', value: '-12%' },
@@ -217,7 +217,7 @@ export const CASE_STUDIES = [
     id: 'smart-city-platform',
     title: 'Smart City Platform',
     shortDesc: 'Built a comprehensive digital twin to optimize infrastructure and citizen services.',
-    image: '/Images/home/Smartcity_casestudy.png',
+    image: '/Images/home/Smartcity_casestudy.webp',
     stats: [
       { label: 'Commute Time Drop', value: '15%' },
       { label: 'Co2 Emitted', value: '-11%' },
@@ -235,7 +235,7 @@ export const CASE_STUDIES = [
     id: 'geospatial-intelligence',
     title: 'Geospatial Intelligence',
     shortDesc: 'Map and manage complex regional landscapes with high-fidelity topographic and satellite integration.',
-    image: '/Images/home/Geospacial_casestudy.png',
+    image: '/Images/home/Geospacial_casestudy.webp',
     stats: [
       { label: 'GIS Terrain Precision', value: 'Millimetric' },
       { label: 'Layer Ingestion', value: 'Instant' },
@@ -253,7 +253,7 @@ export const CASE_STUDIES = [
     id: 'public-health-twin',
     title: 'Public Health Twin',
     shortDesc: 'Monitor community wellness, track disease prevalence, and analyze health behaviors with precision.',
-    image: '/Images/home/Publichelth_casestudy.png',
+    image: '/Images/home/Publichelth_casestudy.webp',
     stats: [
       { label: 'Triage Waiting Time', value: '-28%' },
       { label: 'Pathogen Scan Speed', value: 'Realtime' },
@@ -271,7 +271,7 @@ export const CASE_STUDIES = [
     id: 'ecosystem-twin',
     title: 'EcoSystem Twin',
     shortDesc: 'Optimize environmental protection through real-time monitoring of air, water, and biodiversity data.',
-    image: '/Images/home/Ecosystem_casestudy.png',
+    image: '/Images/home/Ecosystem_casestudy.webp',
     stats: [
       { label: 'Air & Water Scans', value: '24/7' },
       { label: 'Irrigation Water saved', value: '42%' },

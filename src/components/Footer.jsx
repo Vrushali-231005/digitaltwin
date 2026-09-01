@@ -7,7 +7,7 @@ export default function Footer() {
       {/* Background Image with Black Overlay */}
       <div className="absolute inset-0 z-0">
         <img
-          src="/Images/home/Footer_bg.jpg"
+          src="/Images/home/Footer_bg.webp"
           alt="Footer Background"
           className="w-full h-full object-cover select-none pointer-events-none"
         />

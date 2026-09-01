@@ -14,10 +14,10 @@ const CAREER_STATS = [
 ];
 
 const WHY_CARDS = [
-  { title: "Meaningful Impact", body: "Work on cutting-edge solutions that drive real-world change across industries.", image: "/images/careers/2.png" },
-  { title: "Growth & Learning", body: "Continuous learning, mentorship and skill development is part of our DNA.", image: "/images/careers/3.png" },
-  { title: "Collaborative Culture", body: "Open, inclusive and collaborative environment where every idea finds a voice.", image: "/images/careers/4.png" },
-  { title: "Well-being First", body: "We care about your well-being and maintain a healthy work-life balance.", image: "/images/careers/5.png" },
+  { title: "Meaningful Impact", body: "Work on cutting-edge solutions that drive real-world change across industries.", image: "/images/careers/2.webp" },
+  { title: "Growth & Learning", body: "Continuous learning, mentorship and skill development is part of our DNA.", image: "/images/careers/3.webp" },
+  { title: "Collaborative Culture", body: "Open, inclusive and collaborative environment where every idea finds a voice.", image: "/images/careers/4.webp" },
+  { title: "Well-being First", body: "We care about your well-being and maintain a healthy work-life balance.", image: "/images/careers/5.webp" },
 ];
 
 const OPEN_ROLES = [
@@ -52,7 +52,7 @@ export default function Careers() {
           </div>
         </div>
         <div className="rounded-2xl overflow-hidden">
-          <img src="/images/careers/1.png" alt="Isometric glowing render of a building with people figures" className="w-full h-[320px] object-cover" />
+          <img src="/images/careers/1.webp" alt="Isometric glowing render of a building with people figures" className="w-full h-[320px] object-cover" />
         </div>
       </section>
 
@@ -150,14 +150,14 @@ export default function Careers() {
           </button>
         </div>
         <div className="rounded-2xl overflow-hidden">
-          <img src="/images/careers/6.png" alt="Overhead view of a round-table meeting room" className="w-full h-[280px] object-cover" />
+          <img src="/images/careers/6.webp" alt="Overhead view of a round-table meeting room" className="w-full h-[280px] object-cover" />
         </div>
       </section>
 
       {/* Dark banner */}
       <section className="max-w-6xl mx-auto px-6 pb-24 text-left">
         <div className="relative rounded-3xl overflow-hidden p-10 md:p-16" style={{ backgroundColor: "#0A0E1A" }}>
-          <img src="/images/careers/Submit_CV_Background.png" className="absolute inset-0 w-full h-full object-cover opacity-15" alt="CV Background" />
+          <img src="/images/careers/Submit_CV_Background.webp" className="absolute inset-0 w-full h-full object-cover opacity-15" alt="CV Background" />
           <div className="relative max-w-lg z-10">
             <h2 className="text-2xl md:text-3xl font-bold text-white mb-4">Don't see the right role?</h2>
             <p className="text-white/70 text-base leading-relaxed mb-8">

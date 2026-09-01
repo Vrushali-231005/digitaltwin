@@ -88,7 +88,7 @@ export default function Home() {
         {/* Full Background Image */}
         <div className="absolute inset-0 z-0">
           <img
-            src="/images/home/hero.png"
+            src="/images/home/hero.webp"
             alt="Digital Twin Platform"
             className="w-full h-full object-cover object-right select-none pointer-events-none"
           />
@@ -238,7 +238,7 @@ export default function Home() {
             </div>
             <div className="lg:col-span-6 h-[320px] sm:h-[420px] rounded-3xl overflow-hidden shadow-xl">
               <img
-                src="/Images/home/Phase1.png"
+                src="/Images/home/Phase1.webp"
                 alt="Point Cloud Wireframe Corridor"
                 loading="lazy"
                 className="w-full h-full object-cover filter saturate-150 contrast-125"
@@ -256,7 +256,7 @@ export default function Home() {
             >
               <div className="lg:col-span-6 h-[280px] lg:h-auto">
                 <img
-                  src="/Images/home/Phase2.png"
+                  src="/Images/home/Phase2.webp"
                   alt="3D Building Model rendering"
                   loading="lazy"
                   className="w-full h-full object-cover"
@@ -294,7 +294,7 @@ export default function Home() {
             </div>
             <div className="lg:col-span-6 h-[320px] sm:h-[420px] rounded-3xl overflow-hidden shadow-xl bg-[#0B0F1A]">
               <img
-                src="/Images/home/Phase3.png"
+                src="/Images/home/Phase3.webp"
                 alt="Mega Mall and Mixed-Use operations dashboard"
                 loading="lazy"
                 className="w-full h-full object-cover opacity-90"
@@ -328,7 +328,7 @@ export default function Home() {
             <div className="rounded-2xl border border-slate-800 bg-[#101111]/55 p-6 sm:p-8 flex flex-col md:flex-row gap-6 items-center">
               <div className="w-full md:w-1/2 h-[200px] rounded-xl overflow-hidden border border-slate-800">
                 <img
-                  src="/Images/home/WhyImg1.png"
+                  src="/Images/home/WhyImg1.webp"
                   alt="Operational Efficiency mesh model"
                   loading="lazy"
                   className="w-full h-full object-cover opacity-80"
@@ -360,7 +360,7 @@ export default function Home() {
             <div className="rounded-2xl border border-slate-800 bg-[#101111]/55 p-6 sm:p-8 flex flex-col md:flex-row gap-6 items-center">
               <div className="w-full md:w-1/2 h-[200px] rounded-xl overflow-hidden border border-slate-800">
                 <img
-                  src="/Images/home/WhyImg2.png"
+                  src="/Images/home/WhyImg2.webp"
                   alt="Shoppers optimized customer experience path"
                   loading="lazy"
                   className="w-full h-full object-cover opacity-80"
@@ -420,7 +420,7 @@ export default function Home() {
           {/* Interactive Simulation Frame */}
           <div className="relative rounded-3xl border border-white/10 overflow-hidden shadow-2xl aspect-[16/10] mb-12 bg-slate-950 group">
             <img
-              src="/images/platform/5.png"
+              src="/images/platform/5.webp"
               alt="Grand Avenue Mall 3D mesh model"
               loading="lazy"
               className={`w-full h-full object-cover select-none transition-all duration-700 ${isSimulating ? 'scale-105 brightness-[0.7] saturate-[0.8]' : 'scale-100 brightness-[0.9]'

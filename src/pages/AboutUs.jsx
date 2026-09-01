@@ -11,7 +11,7 @@ export default function AboutUs() {
       {/* Hero — full-bleed, reuses the callout-chip pattern from Platform Overview */}
       <section className="relative">
         <img
-          src="/images/about_us/1.png"
+          src="/images/about_us/1.webp"
           alt="Person using a tablet beside a robotic figure outdoors"
           className="w-full h-[420px] object-cover"
         />
@@ -30,7 +30,7 @@ export default function AboutUs() {
 
       {/* Who we are */}
       <section className="max-w-6xl mx-auto px-6 py-20 grid md:grid-cols-2 gap-12 items-center text-left">
-        <img src="/images/about_us/2.png" alt="City skyline at night" className="rounded-2xl w-full h-[280px] object-cover" />
+        <img src="/images/about_us/2.webp" alt="City skyline at night" className="rounded-2xl w-full h-[280px] object-cover" />
         <div>
           <h2 className="text-2xl md:text-3xl font-bold mb-5" style={{ color: INK }}>Who we are</h2>
           <div className="space-y-4">
