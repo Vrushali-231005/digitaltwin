@@ -102,12 +102,12 @@ export default function SectorDetail() {
               <p className="text-slate-550 text-xs leading-relaxed">
                 Schedule a consultation to see a simulated 3D model designed for your specific operation.
               </p>
-              <a
-                href="/#contact"
-                className="block w-full text-center px-4 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold transition-colors"
+              <Link
+                to={`/request-demo/${sector.id}`}
+                className="block w-full text-center px-4 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold transition-colors shadow-sm"
               >
-                Schedule Meeting
-              </a>
+                Request Demo
+              </Link>
             </div>
           </div>
         </div>

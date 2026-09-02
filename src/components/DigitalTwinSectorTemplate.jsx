@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { Play, Square } from "lucide-react";
 
 const BRAND_BLUE = "#1656F5";
@@ -43,6 +44,7 @@ const PHASE_VARIANT_STYLES = {
 };
 
 export default function DigitalTwinSectorTemplate({
+  sectorId,
   eyebrow,
   headlineLines,
   subtext,
@@ -53,16 +55,31 @@ export default function DigitalTwinSectorTemplate({
   simulationLabImage,
   simulationLabImageAlt,
   simulationLabLocation,
+  onExploreModel,
 }) {
+  const navigate = useNavigate();
+
+  const handleExploreModel = () => {
+    if (onExploreModel) {
+      onExploreModel();
+    } else if (sectorId) {
+      navigate(`/request-demo/${sectorId}`);
+    } else {
+      navigate("/request-demo");
+    }
+  };
+
   return (
     <div className="font-sans" style={{ backgroundColor: PAGE_BG, color: INK }}>
       <HeroSection
+        sectorId={sectorId}
         eyebrow={eyebrow}
         headlineLines={headlineLines}
         subtext={subtext}
         heroImage={heroImage}
         heroImageAlt={heroImageAlt}
         heroBadges={heroBadges}
+        onExploreModel={handleExploreModel}
       />
       <PhaseStackSection phases={phases} />
       <SimulationLabSection
@@ -70,7 +87,7 @@ export default function DigitalTwinSectorTemplate({
         imageAlt={simulationLabImageAlt}
         simulationLabLocation={simulationLabLocation}
       />
-      <CTASection />
+      <CTASection sectorId={sectorId} onExploreModel={handleExploreModel} />
     </div>
   );
 }
@@ -78,7 +95,15 @@ export default function DigitalTwinSectorTemplate({
 /* ------------------------------------------------------------------ */
 /* Hero                                                                 */
 /* ------------------------------------------------------------------ */
-function HeroSection({ eyebrow, headlineLines, subtext, heroImage, heroImageAlt, heroBadges }) {
+function HeroSection({
+  eyebrow,
+  headlineLines,
+  subtext,
+  heroImage,
+  heroImageAlt,
+  heroBadges,
+  onExploreModel,
+}) {
   return (
     <section className="max-w-[92%] mx-auto px-6 pt-32 pb-16 text-center">
       <p
@@ -108,7 +133,8 @@ function HeroSection({ eyebrow, headlineLines, subtext, heroImage, heroImageAlt,
 
       <button
         type="button"
-        className="text-white text-sm font-semibold px-6 py-3 rounded-lg mb-14 transition-colors cursor-pointer"
+        onClick={onExploreModel}
+        className="text-white text-sm font-semibold px-6 py-3 rounded-lg mb-14 transition-all hover:scale-[1.02] active:scale-[0.98] cursor-pointer shadow-md shadow-blue-600/15"
         style={{ backgroundColor: BRAND_BLUE }}
         onMouseOver={(e) => (e.currentTarget.style.backgroundColor = BRAND_BLUE_HOVER)}
         onMouseOut={(e) => (e.currentTarget.style.backgroundColor = BRAND_BLUE)}
@@ -349,7 +375,7 @@ function SimulationLabSection({ image, imageAlt, simulationLabLocation }) {
 /* ------------------------------------------------------------------ */
 /* CTA — Get Started                                                    */
 /* ------------------------------------------------------------------ */
-function CTASection() {
+function CTASection({ _sectorId, _onExploreModel }) {
   const [email, setEmail] = useState("");
   const [subscribed, setSubscribed] = useState(false);
 
