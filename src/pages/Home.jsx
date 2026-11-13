@@ -1,21 +1,21 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { SECTORS, SECTOR_CATEGORIES, CASE_STUDIES } from '../constants';
-import { 
-  Globe, 
-  Network, 
-  Plane, 
-  Anchor, 
-  ShoppingBag, 
-  Heart, 
-  Cpu, 
-  Layers, 
-  Flame, 
-  Droplet, 
-  Wind, 
-  Zap, 
-  LayoutGrid, 
-  Building2, 
+import {
+  Globe,
+  Network,
+  Plane,
+  Anchor,
+  ShoppingBag,
+  Heart,
+  Cpu,
+  Layers,
+  Flame,
+  Droplet,
+  Wind,
+  Zap,
+  LayoutGrid,
+  Building2,
   Building,
   PlayCircle,
   ArrowRight,
@@ -26,6 +26,7 @@ import {
   Play,
   Square
 } from 'lucide-react';
+import WarehouseSimulationCard from '../components/WarehouseSimulationCard';
 
 // Helper to return SVGs for Sector Cards
 function SectorIcon({ name, className = "w-5 h-5 text-blue-500" }) {
@@ -117,7 +118,7 @@ export default function Home() {
                 <ArrowRight className="w-4 h-4" strokeWidth={2.5} />
               </a>
               <a
-                href="#phases"
+                href="#simulation-lab"
                 className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl border border-slate-200 bg-white/90 backdrop-blur-sm hover:bg-white active:bg-slate-100 text-slate-800 font-semibold text-sm transition-all duration-200 shadow-sm"
               >
                 See how it works
@@ -165,9 +166,10 @@ export default function Home() {
           {/* Sectors Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {filteredSectors.map((sector) => (
-              <div
+              <Link
                 key={sector.id}
-                className="group relative h-[380px] rounded-2xl border border-slate-100 bg-slate-950 overflow-hidden hover:border-slate-300 transition-all duration-300 hover:scale-[1.01] hover:shadow-xl hover:shadow-slate-200/40 flex flex-col justify-end p-6"
+                to={`/sector/${sector.id}`}
+                className="group relative h-[380px] rounded-2xl border border-slate-100 bg-slate-950 overflow-hidden hover:border-slate-300 transition-all duration-300 hover:scale-[1.01] hover:shadow-xl hover:shadow-slate-200/40 flex flex-col justify-end p-6 cursor-pointer"
               >
                 <img
                   src={sector.image}
@@ -175,26 +177,33 @@ export default function Home() {
                   loading="lazy"
                   className="absolute inset-0 w-full h-full object-cover opacity-70 group-hover:opacity-80 transition-opacity duration-300 select-none"
                 />
+
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/75 to-transparent" />
+
                 <div className="relative z-10 space-y-4 text-left">
                   <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center border border-white/10 group-hover:bg-blue-600 group-hover:border-blue-600 transition-all duration-300">
                     <SectorIcon name={sector.iconName} className="w-5 h-5 text-white" />
                   </div>
-                  <h3 className="text-lg font-bold text-white tracking-tight">{sector.title}</h3>
+
+                  <h3 className="text-lg font-bold text-white tracking-tight">
+                    {sector.title}
+                  </h3>
+
                   <p className="text-slate-300 text-xs leading-relaxed line-clamp-3">
                     {sector.shortDesc}
                   </p>
+
                   <div className="pt-2 border-t border-slate-900">
-                    <Link
-                      to={`/sector/${sector.id}`}
-                      className="inline-flex items-center gap-1.5 text-xs text-blue-400 group-hover:text-blue-300 font-semibold transition-colors"
-                    >
+                    <span className="inline-flex items-center gap-1.5 text-xs text-blue-400 group-hover:text-blue-300 font-semibold transition-colors">
                       Explore Twin
-                      <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" strokeWidth={2.5} />
-                    </Link>
+                      <ChevronRight
+                        className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"
+                        strokeWidth={2.5}
+                      />
+                    </span>
                   </div>
                 </div>
-              </div>
+              </Link>
             ))}
           </div>
 
@@ -297,7 +306,7 @@ export default function Home() {
                 src="/Images/home/Phase3.webp"
                 alt="Mega Mall and Mixed-Use operations dashboard"
                 loading="lazy"
-                className="w-full h-full object-cover opacity-90"
+                className="w-full h-full object-contain opacity-90"
               />
             </div>
           </div>
@@ -407,7 +416,7 @@ export default function Home() {
       </section>
 
       {/* 5. NEW SECTION: SPECIAL REPORT // SIMULATION LAB 08 (Interactive Showcase) */}
-      <section className="relative py-24 text-white overflow-hidden" style={{ backgroundColor: '#61779B', contentVisibility: 'auto', containIntrinsicSize: '0 800px' }}>
+      <section id="simulation-lab" className="relative py-24 text-white overflow-hidden" style={{ backgroundColor: '#61779B', contentVisibility: 'auto', containIntrinsicSize: '0 800px' }}>
         <div className="max-w-[92%] mx-auto px-6 lg:px-8">
 
           {/* Header */}
@@ -417,63 +426,9 @@ export default function Home() {
             </span>
           </div>
 
-          {/* Interactive Simulation Frame */}
-          <div className="relative rounded-3xl border border-white/10 overflow-hidden shadow-2xl aspect-[16/10] mb-12 bg-slate-950 group">
-            <img
-              src="/images/platform/5.webp"
-              alt="Grand Avenue Mall 3D mesh model"
-              loading="lazy"
-              className={`w-full h-full object-cover select-none transition-all duration-700 ${isSimulating ? 'scale-105 brightness-[0.7] saturate-[0.8]' : 'scale-100 brightness-[0.9]'
-                }`}
-            />
-            {/* Vignette */}
-            <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent" />
-
-            {/* Scanlines / Laser Pings active state animation overlay */}
-            {isSimulating && (
-              <>
-                {/* Horizontal scanline sweeping */}
-                <div className="absolute inset-x-0 top-0 h-0.5 bg-blue-400 shadow-[0_0_15px_rgba(96,165,250,1)] opacity-70 animate-[bounce_4s_infinite_linear]" />
-                {/* HUD data stream coordinates overlay */}
-                <div className="absolute top-8 left-8 font-mono text-[9px] text-emerald-400 space-y-1 select-none text-left">
-                  <div>LATENCY: 42ms</div>
-                  <div>SENSORS: 482 CONNECTED</div>
-                  <div>ZONES: 12 OK // 0 ANOMALIES</div>
-                  <div className="animate-pulse text-blue-400">SYNCING LIVE TELEMETRY PATHS...</div>
-                </div>
-                {/* Animated points on building */}
-                <div className="absolute top-1/4 left-1/3 w-3 h-3 rounded-full bg-blue-500 animate-ping" />
-                <div className="absolute top-1/2 left-2/3 w-3 h-3 rounded-full bg-cyan-400 animate-ping delay-200" />
-                <div className="absolute top-1/3 left-3/4 w-3 h-3 rounded-full bg-emerald-400 animate-ping delay-500" />
-              </>
-            )}
-
-            {/* Center Initialize button */}
-            <div className="absolute inset-0 flex items-center justify-center">
-              <button
-                onClick={() => setIsSimulating(!isSimulating)}
-                className="w-20 h-20 rounded-full border border-white/30 bg-white/10 backdrop-blur-md flex items-center justify-center transition-all duration-300 hover:scale-110 hover:bg-white/20 hover:border-white focus:outline-none cursor-pointer"
-              >
-                {isSimulating ? (
-                  <Square className="w-8 h-8 text-white" />
-                ) : (
-                  <Play className="w-8 h-8 text-white translate-x-0.5" />
-                )}
-              </button>
-            </div>
-
-            {/* Simulation Label at the bottom */}
-            <button
-              onClick={() => setIsSimulating(!isSimulating)}
-              className="absolute bottom-10 inset-x-0 mx-auto w-fit text-[12px] font-bold tracking-[0.2em] text-white uppercase hover:tracking-[0.25em] transition-all cursor-pointer focus:outline-none z-10"
-            >
-              {isSimulating ? 'SIMULATION ACTIVE' : 'INITIALIZE SIMULATION'}
-            </button>
-
-            {/* Branding Overlay */}
-            <div className="absolute bottom-6 left-6 font-bold tracking-tight text-white/50 text-xs">
-              GRAND AVENUE MALL
-            </div>
+          {/* Interactive 3D Warehouse Simulation */}
+          <div className="mb-12">
+            <WarehouseSimulationCard />
           </div>
 
           {/* Three Feature Columns below */}
@@ -518,12 +473,14 @@ export default function Home() {
             </p>
           </div>
 
+
           {/* Cards Grid */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {CASE_STUDIES.map((study) => (
-              <div
+              <Link
                 key={study.id}
-                className="group relative h-[480px] rounded-3xl border border-slate-800 bg-[#0f172a]/40 overflow-hidden flex flex-col justify-end p-8 hover:border-slate-700 transition-all duration-300 hover:-translate-y-1.5 shadow-xl shadow-black/10"
+                to={`/case-study/${study.id}`}
+                className="group relative h-[480px] rounded-3xl border border-slate-800 bg-[#0f172a]/40 overflow-hidden flex flex-col justify-end p-8 hover:border-slate-700 transition-all duration-300 hover:-translate-y-1.5 shadow-xl shadow-black/10 cursor-pointer"
               >
                 {/* Background Image */}
                 <img
@@ -532,12 +489,16 @@ export default function Home() {
                   loading="lazy"
                   className="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:opacity-70 group-hover:scale-105 transition-all duration-550 select-none"
                 />
+
                 {/* Vigilette Gradient */}
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/80 to-transparent" />
 
                 {/* Content Overlay */}
                 <div className="relative z-10 space-y-4 text-left">
-                  <h3 className="text-xl font-bold text-white tracking-tight">{study.title}</h3>
+                  <h3 className="text-xl font-bold text-white tracking-tight">
+                    {study.title}
+                  </h3>
+
                   <p className="text-slate-400 text-xs sm:text-sm leading-relaxed line-clamp-3">
                     {study.shortDesc}
                   </p>
@@ -546,23 +507,27 @@ export default function Home() {
                   <ul className="space-y-2.5 pt-2 border-t border-slate-800 text-slate-300 text-xs sm:text-sm">
                     {study.checkmarks.map((point, index) => (
                       <li key={index} className="flex items-start gap-2.5">
-                        <Check className="w-4 h-4 text-blue-500 shrink-0 mt-0.5" strokeWidth={3} />
+                        <Check
+                          className="w-4 h-4 text-blue-500 shrink-0 mt-0.5"
+                          strokeWidth={3}
+                        />
                         <span>{point}</span>
                       </li>
                     ))}
                   </ul>
 
+                  {/* CTA */}
                   <div className="pt-2">
-                    <Link
-                      to={`/case-study/${study.id}`}
-                      className="inline-flex items-center gap-1.5 text-xs text-blue-400 group-hover:text-blue-300 font-bold transition-colors"
-                    >
+                    <span className="inline-flex items-center gap-1.5 text-xs text-blue-400 group-hover:text-blue-300 font-bold transition-colors">
                       View Case Study
-                      <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" strokeWidth={2.5} />
-                    </Link>
+                      <ChevronRight
+                        className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"
+                        strokeWidth={2.5}
+                      />
+                    </span>
                   </div>
                 </div>
-              </div>
+              </Link>
             ))}
           </div>
 
@@ -570,7 +535,7 @@ export default function Home() {
       </section>
 
       {/* 7. NEWSLETTER / EMAIL BLUEPRINT SECTION */}
-      <section id="contact" className="relative py-24 bg-white text-slate-950 overflow-hidden border-t border-slate-200" style={{ contentVisibility: 'auto', containIntrinsicSize: '0 400px' }}>
+      <section id="contact" className="relative  py-24 bg-white text-slate-950 overflow-hidden border-t border-slate-200" style={{ contentVisibility: 'auto', containIntrinsicSize: '0 400px' }}>
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#f1f5f9_1px,transparent_1px),linear-gradient(to_bottom,#f1f5f9_1px,transparent_1px)] bg-[size:3rem_3rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,#fff_80%,transparent_100%)] pointer-events-none z-0" />
         <div className="max-w-[92%] mx-auto px-6 lg:px-8 text-center relative z-10 space-y-8">
           <span className="inline-block px-3 py-1 rounded bg-blue-50 text-blue-600 text-xs font-bold uppercase tracking-wider">

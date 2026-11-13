@@ -11,7 +11,7 @@ export default function Footer() {
           alt="Footer Background"
           className="w-full h-full object-cover select-none pointer-events-none"
         />
-        <div className="absolute inset-0 bg-black/40 pointer-events-none" />
+        <div className="absolute inset-0 bg-black/70 pointer-events-none" />
       </div>
 
       <div className="max-w-[92%] mx-auto px-6 lg:px-8 py-16 relative z-10">
