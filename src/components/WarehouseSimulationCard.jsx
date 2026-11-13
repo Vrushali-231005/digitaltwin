@@ -21,7 +21,7 @@ export default function WarehouseSimulationCard() {
                     observer.disconnect();
                 }
             },
-            { rootMargin: '300px' }
+            { rootMargin: '500px' }
         );
 
         observer.observe(node);
@@ -39,7 +39,10 @@ export default function WarehouseSimulationCard() {
                 {shouldLoad && (
                     <Suspense
                         fallback={
-                            <div className="w-full h-full bg-slate-200 animate-pulse" />
+
+                            <div className="absolute inset-0 flex items-center justify-center">
+                                <div className="text-slate-600 text-sm">Loading 3D simulation...</div>
+                            </div>
                         }
                     >
                         <SimulationScene playing={isPlaying} />
