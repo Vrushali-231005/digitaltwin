@@ -1,5 +1,6 @@
 import React from "react";
 import DigitalTwinSectorTemplate from "../components/DigitalTwinSectorTemplate";
+import SimulationCard from "../components/SimulationCard";
 import { SECTOR_CONTENT } from "../constants/sectorContent";
 
 export default function DigitalTwinElectricGrid() {
@@ -17,6 +18,7 @@ export default function DigitalTwinElectricGrid() {
       simulationLabImage={content.simulationLabImage}
       simulationLabImageAlt={content.simulationLabImageAlt}
       simulationLabLocation={content.simulationLabLocation}
+      simulationComponent={<SimulationCard type="electric-grid" />}
     />
   );
 }
