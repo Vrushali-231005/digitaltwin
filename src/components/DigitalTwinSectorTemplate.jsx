@@ -1,3 +1,4 @@
+
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Play, Square } from "lucide-react";
@@ -55,6 +56,7 @@ export default function DigitalTwinSectorTemplate({
   simulationLabImage,
   simulationLabImageAlt,
   simulationLabLocation,
+  simulationComponent,
   onExploreModel,
 }) {
   const navigate = useNavigate();
@@ -86,6 +88,7 @@ export default function DigitalTwinSectorTemplate({
         image={simulationLabImage}
         imageAlt={simulationLabImageAlt}
         simulationLabLocation={simulationLabLocation}
+        simulationComponent={simulationComponent}
       />
       <CTASection sectorId={sectorId} onExploreModel={handleExploreModel} />
     </div>
@@ -230,9 +233,8 @@ function PhaseCard({ phase }) {
         </div>
 
         <div
-          className={`order-1 ${
-            imageFirst ? "md:order-2" : "md:order-1"
-          } p-8 sm:p-10 md:p-14 flex flex-col justify-center text-left`}
+          className={`order-1 ${imageFirst ? "md:order-2" : "md:order-1"
+            } p-8 sm:p-10 md:p-14 flex flex-col justify-center text-left`}
         >
           <p
             className="text-xs font-semibold tracking-[0.15em] uppercase mb-3"
@@ -279,7 +281,7 @@ function PhaseCard({ phase }) {
 /* ------------------------------------------------------------------ */
 /* Special Report — Simulation Lab                                     */
 /* ------------------------------------------------------------------ */
-function SimulationLabSection({ image, imageAlt, simulationLabLocation }) {
+function SimulationLabSection({ image, imageAlt, simulationLabLocation, simulationComponent }) {
   const [isSimulating, setIsSimulating] = useState(false);
 
   const stats = [
@@ -311,51 +313,54 @@ function SimulationLabSection({ image, imageAlt, simulationLabLocation }) {
           )}
         </div>
 
-        <div className="relative rounded-2xl overflow-hidden mb-14 shadow-lg aspect-[16/10] bg-slate-950 group">
-          <img
-            src={image}
-            alt={imageAlt}
-            className={`w-full h-full object-cover transition-all duration-700 ${
-              isSimulating ? 'scale-105 brightness-[0.7] saturate-[0.8]' : 'scale-100 brightness-[0.9]'
-            }`}
-          />
-          <button
-            type="button"
-            onClick={() => setIsSimulating(!isSimulating)}
-            className="absolute inset-0 flex flex-col items-center justify-center gap-4 group cursor-pointer z-10"
-          >
-            <span className="w-16 h-16 rounded-full border border-white/60 flex items-center justify-center backdrop-blur-sm group-hover:bg-white/10 transition-colors">
-              {isSimulating ? (
-                <Square className="w-[18px] h-[18px] text-white fill-white" />
-              ) : (
-                <Play className="w-[18px] h-[18px] text-white fill-white translate-x-0.5" />
-              )}
-            </span>
-          </button>
+        {simulationComponent ? (
+          <div className="mb-14">{simulationComponent}</div>
+        ) : (
+          <div className="relative rounded-2xl overflow-hidden mb-14 shadow-lg aspect-[16/10] bg-slate-950 group">
+            <img
+              src={image}
+              alt={imageAlt}
+              className={`w-full h-full object-cover transition-all duration-700 ${isSimulating ? 'scale-105 brightness-[0.7] saturate-[0.8]' : 'scale-100 brightness-[0.9]'
+                }`}
+            />
+            <button
+              type="button"
+              onClick={() => setIsSimulating(!isSimulating)}
+              className="absolute inset-0 flex flex-col items-center justify-center gap-4 group cursor-pointer z-10"
+            >
+              <span className="w-16 h-16 rounded-full border border-white/60 flex items-center justify-center backdrop-blur-sm group-hover:bg-white/10 transition-colors">
+                {isSimulating ? (
+                  <Square className="w-[18px] h-[18px] text-white fill-white" />
+                ) : (
+                  <Play className="w-[18px] h-[18px] text-white fill-white translate-x-0.5" />
+                )}
+              </span>
+            </button>
 
-          {/* Sweep & coordinate overlays */}
-          {isSimulating && (
-            <>
-              <div className="absolute inset-x-0 top-0 h-0.5 bg-blue-400 shadow-[0_0_15px_rgba(96,165,250,1)] opacity-70 animate-[bounce_4s_infinite_linear]" />
-              <div className="absolute top-8 left-8 font-mono text-[9px] text-emerald-400 space-y-1 select-none text-left">
-                <div>LATENCY: 42ms</div>
-                <div>SENSORS: 482 CONNECTED</div>
-                <div>ZONES: 12 OK // 0 ANOMALIES</div>
-                <div className="animate-pulse text-blue-400">SYNCING LIVE TELEMETRY PATHS...</div>
-              </div>
-              <div className="absolute top-1/4 left-1/3 w-3 h-3 rounded-full bg-blue-500 animate-ping" />
-              <div className="absolute top-1/2 left-2/3 w-3 h-3 rounded-full bg-cyan-400 animate-ping delay-200" />
-              <div className="absolute top-1/3 left-3/4 w-3 h-3 rounded-full bg-emerald-400 animate-ping delay-500" />
-            </>
-          )}
+            {/* Sweep & coordinate overlays */}
+            {isSimulating && (
+              <>
+                <div className="absolute inset-x-0 top-0 h-0.5 bg-blue-400 shadow-[0_0_15px_rgba(96,165,250,1)] opacity-70 animate-[bounce_4s_infinite_linear]" />
+                <div className="absolute top-8 left-8 font-mono text-[9px] text-emerald-400 space-y-1 select-none text-left">
+                  <div>LATENCY: 42ms</div>
+                  <div>SENSORS: 482 CONNECTED</div>
+                  <div>ZONES: 12 OK // 0 ANOMALIES</div>
+                  <div className="animate-pulse text-blue-400">SYNCING LIVE TELEMETRY PATHS...</div>
+                </div>
+                <div className="absolute top-1/4 left-1/3 w-3 h-3 rounded-full bg-blue-500 animate-ping" />
+                <div className="absolute top-1/2 left-2/3 w-3 h-3 rounded-full bg-cyan-400 animate-ping delay-200" />
+                <div className="absolute top-1/3 left-3/4 w-3 h-3 rounded-full bg-emerald-400 animate-ping delay-500" />
+              </>
+            )}
 
-          <button
-            onClick={() => setIsSimulating(!isSimulating)}
-            className="absolute bottom-10 inset-x-0 mx-auto w-fit text-[12px] font-bold tracking-[0.2em] text-white uppercase hover:tracking-[0.25em] transition-all cursor-pointer focus:outline-none z-20"
-          >
-            {isSimulating ? "Simulation Active" : "Initialize Simulation"}
-          </button>
-        </div>
+            <button
+              onClick={() => setIsSimulating(!isSimulating)}
+              className="absolute bottom-10 inset-x-0 mx-auto w-fit text-[12px] font-bold tracking-[0.2em] text-white uppercase hover:tracking-[0.25em] transition-all cursor-pointer focus:outline-none z-20"
+            >
+              {isSimulating ? "Simulation Active" : "Initialize Simulation"}
+            </button>
+          </div>
+        )}
 
         <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-10">
           {stats.map((stat) => (
