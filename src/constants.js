@@ -173,7 +173,22 @@ export const SECTORS = [
       { label: 'Transformer Lifespan', value: '+4 Years' },
       { label: 'Load Balancer Latency', value: '<10ms' }
     ]
+  },
+  {
+    id: 'water-chiller',
+    title: 'Water Chiller Plant',
+    category: 'utilities',
+    shortDesc: 'Monitor chillers and cooling towers to cut energy use.',
+    longDesc: 'Track chilled water temperatures, pump flow and compressor load in a live 3D plant view. Operators spot efficiency drift early and test chiller sequencing before changing it on site.',
+    image: '/images/home/Waterutilities_home.webp',
+    iconName: 'Droplet',
+    metrics: [
+      { label: 'Energy Use', value: '-15%' },
+      { label: 'Unplanned Downtime', value: '-25%' },
+      { label: 'Cooling Efficiency', value: '+12%' }
+    ]
   }
+
 ];
 
 export const CASE_STUDIES = [

@@ -8,6 +8,7 @@ const PausableScene = lazy(() => import('./PausableScene'));
 const SCENES = {
     warehouse: { Scene: lazy(() => import('./SimulationScene')) },
     'electric-grid': { Scene: lazy(() => import('../powergrid/App')), external: true },
+    'water-chiller': { Scene: lazy(() => import('../water-chiller/App')), external: true },
 };
 
 export default function SimulationCard({ type }) {

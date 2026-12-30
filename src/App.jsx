@@ -20,6 +20,7 @@ import DigitalTwinWarehouse from './pages/DigitalTwinWarehouse';
 import DigitalTwinGIS from './pages/DigitalTwinGIS';
 import DigitalTwinPortMaritime from './pages/DigitalTwinPortMaritime';
 import DigitalTwinHospital from './pages/DigitalTwinHospital';
+import DigitalTwinWaterChiller from "./pages/DigitalTwinWaterChiller";
 import PrivacyPolicy from './pages/PrivacyPolicy';
 import TermsConditions from './pages/TermsConditions';
 import ContactUs from './pages/ContactUs';
@@ -57,6 +58,7 @@ function App() {
           <Route path="/sector/mega-malls" element={<DigitalTwinMegaMalls />} />
           <Route path="/sector/electric-grid" element={<DigitalTwinElectricGrid />} />
           <Route path="/sector/oil-gas" element={<DigitalTwinOilGas />} />
+          <Route path="/sector/water-chiller" element={<DigitalTwinWaterChiller />} />
           <Route path="/sector/bridges-structures" element={<DigitalTwinBridgesStructures />} />
           <Route path="/sector/warehouse" element={<DigitalTwinWarehouse />} />
           <Route path="/sector/gis-geospatial" element={<DigitalTwinGIS />} />
